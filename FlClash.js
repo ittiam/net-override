@@ -72,8 +72,9 @@ const main = (config) => {
 
     "enhanced-mode": "fake-ip",
 
-    // Keep fake-IP outside FlClash's private route exclusions.
-    "fake-ip-range": "198.18.0.1/16",
+    // 100.64.0.0/10 是保留的运营商级 NAT 段，避开 aTrust 占用的 198.18.0.0/15。
+    // aTrust 会把发往该段的连接劫持到本地代理，导致 TUN 下所有域名被立即重置。
+    "fake-ip-range": "100.64.0.1/10",
 
     "fake-ip-filter": [
       "+.lan",
@@ -182,7 +183,7 @@ const main = (config) => {
 
     "device": "FlClash",
 
-    "stack": "gvisor",
+    "stack": "mixed",
 
     "dns-hijack": [
       "0.0.0.0:53"
@@ -190,14 +191,15 @@ const main = (config) => {
 
     "auto-route": true,
 
-    "auto-detect-interface": false,
+    "auto-detect-interface": true,
 
-    "strict-route": true,
+    "strict-route": false,
 
-    "mtu": 1280,
+    "mtu": 1500,
 
+    // TUN 内网地址必须与 fake-IP 段同源，且同样避开 198.18.0.0/15。
     "inet4-address": [
-      "198.18.0.1/30"
+      "100.64.0.1/30"
     ],
 
     "auto-redirect": false,
@@ -219,7 +221,7 @@ const main = (config) => {
 
     "force-dns-mapping": true,
 
-    "override-destination": true,
+    "override-destination": false,
 
     "sniff": {
 
