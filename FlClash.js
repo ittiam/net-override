@@ -72,7 +72,8 @@ const main = (config) => {
 
     "enhanced-mode": "fake-ip",
 
-    "fake-ip-range": "172.19.0.1/16",
+    // Keep fake-IP outside FlClash's private route exclusions.
+    "fake-ip-range": "198.18.0.1/16",
 
     "fake-ip-filter": [
       "+.lan",
@@ -196,7 +197,7 @@ const main = (config) => {
     "mtu": 1280,
 
     "inet4-address": [
-      "172.19.0.1/30"
+      "198.18.0.1/30"
     ],
 
     "auto-redirect": false,
