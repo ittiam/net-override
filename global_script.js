@@ -571,6 +571,10 @@ function __yaynetMainRaw(config) {
   if (proxyCount === 0 && proxyProviderCount === 0) {
     throw new Error('配置文件中未找到任何代理')
   }
+  
+  if (!Array.isArray(config.proxies)) {
+    config.proxies = []
+  }
 
   // 3.1 覆盖基础配置
   config['allow-lan'] = true
