@@ -14,6 +14,17 @@ const DIRECT_GROUP = '国内直连'
 const ADS_GROUP = '广告拦截'
 const PROXY_GROUP = 'Proxy'
 
+// 部分机场会把套餐信息伪装成节点，过滤掉，避免出现在 Proxy 列表里。
+const PROXY_INFO_NAME_PATTERNS = [
+  /^剩余流量/,
+  /^距离下次重置/,
+  /^套餐到期/,
+  /^到期时间/,
+  /^过期时间/,
+  /^永久官网/,
+  /^官网[:：]/,
+]
+
 const ADBLOCK_PROVIDER = {
   type: 'http',
   format: 'mrs',
@@ -44,7 +55,13 @@ function getProxyNames(config) {
   return uniqueNames(
     config.proxies
       .map((proxy) => proxy?.name)
-      .filter((name) => name !== 'DIRECT' && name !== 'REJECT' && name !== 'REJECT-DROP')
+      .filter(
+        (name) =>
+          name !== 'DIRECT' &&
+          name !== 'REJECT' &&
+          name !== 'REJECT-DROP' &&
+          !PROXY_INFO_NAME_PATTERNS.some((pattern) => pattern.test(name))
+      )
   )
 }
 
@@ -122,4 +139,3 @@ function main(config) {
 
   return config
 }
-
