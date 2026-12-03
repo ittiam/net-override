@@ -1,0 +1,57 @@
+#!name=homeport
+#!desc=AI、Google、支付与风控域名走 🏠住宅出口-勿选
+
+[Rule]
+# Anthropic IPv6 段经住宅代理会 502，先拒绝，让客户端回落 IPv4
+IP-CIDR6,2607:6bc0::/48,REJECT,no-resolve
+IP-CIDR6,2607:6bc0:11::/48,REJECT,no-resolve
+
+# AI
+DOMAIN-SUFFIX,meta.ai,🏠住宅出口-勿选
+DOMAIN-SUFFIX,openai.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,chatgpt.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,oaistatic.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,oaiusercontent.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,sora.com,🏠住宅出口-勿选
+
+# Claude / Anthropic
+DOMAIN-SUFFIX,claude.ai,🏠住宅出口-勿选
+DOMAIN-SUFFIX,claude.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,clau.de,🏠住宅出口-勿选
+DOMAIN-SUFFIX,anthropic.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,claudeusercontent.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,claudemcpcontent.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,modelcontextprotocol.io,🏠住宅出口-勿选
+DOMAIN-KEYWORD,anthropic,🏠住宅出口-勿选
+DOMAIN-KEYWORD,claude,🏠住宅出口-勿选
+IP-CIDR,160.79.104.0/21,🏠住宅出口-勿选,no-resolve
+IP-ASN,399358,🏠住宅出口-勿选,no-resolve
+
+# 监控 / 风控 / 验证 / 支付
+DOMAIN-SUFFIX,sentry.io,🏠住宅出口-勿选
+DOMAIN-KEYWORD,browser-intake,🏠住宅出口-勿选
+DOMAIN-SUFFIX,datadoghq.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,growthbook.io,🏠住宅出口-勿选
+DOMAIN-SUFFIX,usefathom.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,segment.io,🏠住宅出口-勿选
+DOMAIN-SUFFIX,siftscience.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,hcaptcha.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,challenges.cloudflare.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,intercom.io,🏠住宅出口-勿选
+DOMAIN-SUFFIX,intercomcdn.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,stripe.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,stripe.network,🏠住宅出口-勿选
+DOMAIN-SUFFIX,stripecdn.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,withpersona.com,🏠住宅出口-勿选
+
+# Google（含 Gmail、Google Pay）
+DOMAIN-SUFFIX,google.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,googleapis.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,gstatic.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,googleusercontent.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,gmail.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,recaptcha.net,🏠住宅出口-勿选
+
+# 出口 IP 检测
+DOMAIN-SUFFIX,webshare.io,🏠住宅出口-勿选
+DOMAIN-SUFFIX,ipinfo.io,🏠住宅出口-勿选
