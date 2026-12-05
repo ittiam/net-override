@@ -289,7 +289,7 @@ const dnsConfig = {
   'use-system-hosts': true,
   'respect-rules': true,
   'enhanced-mode': 'fake-ip',
-  'fake-ip-range': '198.18.0.0/16',
+  'fake-ip-range': '198.19.0.0/16',
   'fake-ip-filter-mode': 'whitelist',
   'fake-ip-filter': [
     'geosite:jetbrains-ai',
