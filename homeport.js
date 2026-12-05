@@ -150,12 +150,20 @@ function hardenConfig(config) {
     };
   }
 
-  if (config.dns && typeof config.dns === "object" && !Array.isArray(config.dns)) {
+  // 关闭 Sparkle 的 DNS 接管后，订阅里可能没有 dns 段，这里需要能独立生成完整配置。
+  if (!config.dns || typeof config.dns !== "object" || Array.isArray(config.dns)) {
+    config.dns = {};
+  }
+  {
     const dns = config.dns;
     dns.enable = dns.enable !== false;
     dns["respect-rules"] = true;
+    // 住宅 socks5 出口只有 IPv4，返回 AAAA 会让 Chrome/Go 程序优先走 IPv6 后握手失败。
+    dns.ipv6 = false;
     dns["enhanced-mode"] = dns["enhanced-mode"] || "fake-ip";
-    dns["fake-ip-range"] = dns["fake-ip-range"] || "198.18.0.1/16";
+    // aTrust 把 198.18.0.0/16 当作虚拟 IP 段，会先把这些连接劫持到本机再中止；
+    // fake-ip 必须避开该段，否则走 TUN 直连的程序（Antigravity 等）会报 10053。
+    dns["fake-ip-range"] = "198.19.0.1/16";
     dns["fake-ip-filter-mode"] = dns["fake-ip-filter-mode"] || "whitelist";
     dns["fake-ip-filter"] = ensureList(dns["fake-ip-filter"], DEFAULT_FAKE_IP_FILTER);
     dns["default-nameserver"] = ensureList(dns["default-nameserver"], CHINA_IP_DNS);
