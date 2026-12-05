@@ -142,6 +142,18 @@ function warn(message) {
   if (typeof console !== "undefined" && typeof console.warn === "function") console.warn(message);
 }
 
+// 订阅的 dns.nameserver-policy 可能写成 "rule-set:ls-private": system。
+// 本脚本会删掉 rule-providers（规则已换成 GEOSITE），这类键留着会让内核直接报
+// "not found rule-set: xxx" 启动失败，客户端表现为一个节点都没有。
+function stripRuleSetPolicy(policy) {
+  const result = {};
+  for (const [key, value] of Object.entries(policy || {})) {
+    if (key.split(",").some((part) => part.trim().startsWith("rule-set:"))) continue;
+    result[key] = value;
+  }
+  return result;
+}
+
 function isInfoNode(name) {
   return typeof name === "string" && PROXY_INFO_NAME_PATTERNS.some((pattern) => pattern.test(name));
 }
@@ -279,11 +291,14 @@ function hardenConfig(config) {
     dns["direct-nameserver"] = ensureList(dns["direct-nameserver"], CHINA_IP_DNS);
     dns["proxy-server-nameserver"] = ensureList(dns["proxy-server-nameserver"], CHINA_DNS);
     dns["nameserver-policy"] = {
-      ...(dns["nameserver-policy"] || {}),
+      ...stripRuleSetPolicy(dns["nameserver-policy"]),
       "geosite:private": "system",
       // AI/Google 走境外 DoH，避免国内 DNS 的 ECS 泄漏把搜索结果定位到国内。
       "geosite:google,jetbrains-ai,category-ai-!cn,category-ai-chat-!cn": FOREIGN_DNS,
     };
+    if (dns["proxy-server-nameserver-policy"] && typeof dns["proxy-server-nameserver-policy"] === "object") {
+      dns["proxy-server-nameserver-policy"] = stripRuleSetPolicy(dns["proxy-server-nameserver-policy"]);
+    }
     config.dns = dns;
   }
 
@@ -429,7 +444,10 @@ function main(config, profileName) {
       proxies: ["DIRECT"],
     },
   ];
+  // 规则已整段替换成 GEOSITE/GEOIP，规则集和 sub-rules 一起删掉，
+  // 避免订阅残留的 RULE-SET 引用（如 dns.nameserver-policy）让内核加载失败。
   delete config["rule-providers"];
+  delete config["sub-rules"];
   // 视频优先走第一个可用地区组；没有地区组就交给 Proxy，避免回落到住宅带宽。
   config.rules = buildRules(YOUTUBE_VIA_AIRPORT ? regions[0]?.group || PROXY_GROUP : null);
   return config;
